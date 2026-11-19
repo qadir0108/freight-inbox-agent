@@ -1,0 +1,54 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Freight Inbox Agent architecture</title>
+<style>
+/* Transynq brand palette */
+:root { --p:#2563EB; --s:#06B6D4; --a:#8B5CF6; --warn:#F59E0B; --err:#EF4444; --blk:#0B1220; --dgr:#1F2937; --gry:#6B7280; --lgr:#E5E7EB; --off:#F8FAFC;
+        --grad: linear-gradient(110deg, #06B6D4 0%, #2563EB 55%, #8B5CF6 100%); }
+* { box-sizing: border-box; }
+body { margin: 0; width: 1600px; height: 1200px; font-family: "Segoe UI", system-ui, sans-serif; color: var(--dgr); background: var(--off);
+       display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.bar { width: 220px; height: 9px; border-radius: 5px; background: var(--grad); margin-bottom: 26px; }
+h1 { font-size: 46px; color: var(--blk); margin: 0 0 12px; letter-spacing: -0.5px; }
+.sub { font-size: 23px; color: var(--gry); margin-bottom: 70px; }
+.row { display: flex; align-items: center; gap: 0; }
+.card { background: #fff; border: 3px solid var(--p); border-radius: 18px; padding: 26px 30px; text-align: center; width: 250px; }
+.card h2 { margin: 0 0 12px; font-size: 27px; color: var(--blk); }
+.card p { margin: 0; font-size: 20px; color: var(--gry); line-height: 1.5; }
+.out { display: flex; flex-direction: column; gap: 22px; }
+.out .card { width: 380px; white-space: nowrap; border-color: var(--s); }
+.out .card.review { border-color: var(--err); }
+.arrow { display: flex; flex-direction: column; align-items: center; width: 82px; color: var(--p); font-size: 18px; }
+.arrow i { display: block; width: 100%; height: 4px; background: var(--p); position: relative; margin-top: 6px; }
+.arrow i::after { content: ""; position: absolute; right: -2px; top: -9px; border-left: 18px solid var(--p); border-top: 11px solid transparent; border-bottom: 11px solid transparent; }
+.api { background: #EFF6FF; border: 3px solid var(--p); border-radius: 22px; padding: 26px 28px 20px; width: 600px; }
+.api h2 { margin: 0 0 20px; text-align: center; font-size: 28px; color: var(--blk); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.step { background: #fff; border: 2px solid #BFDBFE; border-radius: 12px; padding: 14px 16px; font-size: 19px; line-height: 1.45; }
+.step b { color: var(--p); display: block; }
+.ai { display: inline-block; background: #F5F3FF; color: var(--a); border: 1.5px solid var(--a); border-radius: 12px; padding: 0 10px; font-weight: 600; }
+.foot { text-align: center; color: var(--gry); font-size: 19px; margin-top: 14px; }
+.notes { margin-top: 80px; font-size: 21px; color: var(--gry); }
+</style></head><body>
+<div class="bar"></div>
+<h1>Freight Inbox Agent: booking emails to priced bookings</h1>
+<div class="sub">n8n orchestrates. Python decides. Claude only reads the email.</div>
+<div class="row">
+  <div class="card"><h2>Gmail</h2><p>n8n trigger<br>unread booking<br>emails, every minute</p></div>
+  <div class="arrow">POST<i></i></div>
+  <div class="api"><h2>Python FastAPI /process</h2>
+    <div class="grid">
+      <div class="step"><b>1 Extract</b>structured booking<br><span class="ai">Claude</span> + rules fallback</div>
+      <div class="step"><b>2 Validate</b>required fields, limits,<br>service area, DG</div>
+      <div class="step"><b>3 Quote</b>rate card: lane, weight,<br>surcharges, fuel levy</div>
+      <div class="step"><b>4 Policies</b>BM25 retrieval over<br>operations policies</div>
+    </div>
+    <div class="foot">5 Reply draft + decision</div>
+  </div>
+  <div class="arrow">route<i></i></div>
+  <div class="out">
+    <div class="card"><h2>Slack #freight-bookings</h2><p>auto-accepted, with total</p></div>
+    <div class="card review"><h2>Slack #freight-review</h2><p>reasons, quote, policies</p></div>
+  </div>
+</div>
+<div class="notes">Pydantic structured outputs · fails safe to rules if the AI call fails · runs offline without a key · Docker Compose · pytest + CI</div>
+</body></html>

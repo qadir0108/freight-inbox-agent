@@ -66,7 +66,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        240,
+        397,
         0
       ]
     },
@@ -98,7 +98,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2,
       "position": [
-        480,
+        637,
         0
       ]
     },
@@ -128,7 +128,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        720,
+        877,
         -100
       ]
     },
@@ -152,7 +152,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        720,
+        877,
         100
       ]
     }

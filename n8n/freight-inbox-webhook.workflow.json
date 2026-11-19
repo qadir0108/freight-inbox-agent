@@ -223,5 +223,10 @@
   "settings": {
     "executionOrder": "v1"
   },
-  "pinData": {}
+  "pinData": {},
+  "tags": [
+    {
+      "name": "Freight Inbox Agent"
+    }
+  ]
 }

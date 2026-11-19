@@ -4,6 +4,10 @@ Turn freight booking emails into validated, priced bookings. An **n8n** workflow
 
 Built for road carriers, 3PLs and freight forwarders whose bookings still arrive as free-text emails.
 
+![Architecture](docs/architecture.png)
+
+![n8n workflow: Gmail trigger, Python API, Slack](docs/n8n-workflow.png)
+
 ```mermaid
 flowchart LR
     M["Booking email<br/>(Gmail trigger / webhook)"] --> W["n8n workflow"]

@@ -131,10 +131,17 @@ def test_api_process_endpoint():
     assert client.get("/health").json()["status"] == "ok"
 
 
-def test_n8n_workflow_wires_webhook_to_api_and_review_branch():
-    wf = json.loads((Path(__file__).resolve().parent.parent / "n8n" / "freight-inbox.workflow.json").read_text(encoding="utf-8"))
+N8N = Path(__file__).resolve().parent.parent / "n8n"
+
+
+def _load(name):
+    return json.loads((N8N / name).read_text(encoding="utf-8"))
+
+
+def _check_wiring(wf):
     names = {n["name"] for n in wf["nodes"]}
-    assert {"Booking email in", "Process booking", "Needs review?", "Auto-accept", "Review queue"} <= names
+    for key in ("id", "name", "versionId"):
+        assert wf[key], key  # n8n import needs these
     http = next(n for n in wf["nodes"] if n["name"] == "Process booking")
     assert http["parameters"]["url"].endswith("/process")
     for src, conn in wf["connections"].items():
@@ -142,3 +149,20 @@ def test_n8n_workflow_wires_webhook_to_api_and_review_branch():
         for outputs in conn["main"]:
             for c in outputs:
                 assert c["node"] in names
+    return names
+
+
+def test_webhook_workflow_wires_webhook_to_api_and_review_branch():
+    names = _check_wiring(_load("freight-inbox-webhook.workflow.json"))
+    assert {"Booking email in", "Needs review?", "Auto-accept", "Review queue", "Respond"} <= names
+
+
+def test_gmail_slack_workflow_routes_to_two_channels():
+    wf = _load("freight-inbox-gmail-slack.workflow.json")
+    names = _check_wiring(wf)
+    types = {n["name"]: n["type"] for n in wf["nodes"]}
+    assert types["Gmail: new booking email"] == "n8n-nodes-base.gmailTrigger"
+    channels = {n["parameters"]["channelId"]["value"] for n in wf["nodes"] if n["type"] == "n8n-nodes-base.slack"}
+    assert channels == {"#freight-review", "#freight-bookings"}
+    review, booked = wf["connections"]["Needs review?"]["main"]
+    assert review[0]["node"] == "Slack: #freight-review" and booked[0]["node"] == "Slack: #freight-bookings"

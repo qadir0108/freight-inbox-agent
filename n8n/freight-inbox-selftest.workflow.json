@@ -1,0 +1,217 @@
+{
+  "id": "FreightInboxSelfTst",
+  "name": "Freight Inbox Agent (self-test)",
+  "active": false,
+  "versionId": "0e6f1d2a-1b3c-4d5e-8f90-a1b2c3d4e503",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "7d3b0e5a-0000-4000-8000-000000000001",
+      "name": "Run self-test",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e0000000-0000-4000-8000-000000000001",
+              "name": "body.sender",
+              "value": "logistics@bluegum-chemicals.example",
+              "type": "string"
+            },
+            {
+              "id": "e0000000-0000-4000-8000-000000000002",
+              "name": "body.subject",
+              "value": "URGENT - express pickup tomorrow, DG",
+              "type": "string"
+            },
+            {
+              "id": "e0000000-0000-4000-8000-000000000003",
+              "name": "body.body",
+              "value": "Hello,\n\nCan you collect tomorrow, express please.\n\nShipper: BlueGum Chemicals\nPickup address: 40 Industrial Ave, Wetherill Park NSW 2164\nConsignee: Riverside Pool Supplies\nDelivery address: 5 Lake Rd, Brisbane QLD 4000\nPickup date: tomorrow\nCartons: 20\nWeight: 880 lbs\nNotes: UN 1791 hypochlorite solution, class 8. Receiver has no forklift, tail-lift needed.\n\nRegards,\nTom",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "dotNotation": true
+        }
+      },
+      "id": "7d3b0e5a-0000-4000-8000-000000000002",
+      "name": "Sample booking email",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.FREIGHT_API_URL || 'http://api:8000' }}/process",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ sender: $json.body.sender, subject: $json.body.subject || '', body: $json.body.body }) }}",
+        "options": {}
+      },
+      "id": "5b1f8c3e-0a8e-4c8b-9d3a-000000000093",
+      "name": "Process booking",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "c1d2e3f4-0000-4000-8000-000000000001",
+              "leftValue": "={{ $json.decision }}",
+              "rightValue": "needs_review",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "5b1f8c3e-0a8e-4c8b-9d3a-000000000094",
+      "name": "Needs review?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a0000000-0000-4000-8000-000000000001",
+              "name": "status",
+              "value": "queued_for_review",
+              "type": "string"
+            },
+            {
+              "id": "a0000000-0000-4000-8000-000000000002",
+              "name": "review_reason",
+              "value": "={{ $json.issues.join(' ') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "5b1f8c3e-0a8e-4c8b-9d3a-000000000095",
+      "name": "Review queue",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        720,
+        -100
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b0000000-0000-4000-8000-000000000001",
+              "name": "status",
+              "value": "booked",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "5b1f8c3e-0a8e-4c8b-9d3a-000000000096",
+      "name": "Auto-accept",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        720,
+        100
+      ]
+    }
+  ],
+  "connections": {
+    "Run self-test": {
+      "main": [
+        [
+          {
+            "node": "Sample booking email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample booking email": {
+      "main": [
+        [
+          {
+            "node": "Process booking",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process booking": {
+      "main": [
+        [
+          {
+            "node": "Needs review?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Needs review?": {
+      "main": [
+        [
+          {
+            "node": "Review queue",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Auto-accept",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

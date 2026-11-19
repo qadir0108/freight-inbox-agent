@@ -1,0 +1,5 @@
+{
+  "sender": "logistics@bluegum-chemicals.example",
+  "subject": "URGENT - express pickup tomorrow, DG",
+  "body": "Hello,\n\nCan you collect tomorrow, express please.\n\nShipper: BlueGum Chemicals\nPickup address: 40 Industrial Ave, Wetherill Park NSW 2164\nConsignee: Riverside Pool Supplies\nDelivery address: 5 Lake Rd, Brisbane QLD 4000\nPickup date: tomorrow\nCartons: 20\nWeight: 880 lbs\nNotes: UN 1791 hypochlorite solution, class 8. Receiver has no forklift, tail-lift needed.\n\nRegards,\nTom"
+}

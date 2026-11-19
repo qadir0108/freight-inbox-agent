@@ -1,0 +1,30 @@
+{
+  "_note": "Fictional demo rate card. Prices in AUD, excluding GST.",
+  "currency": "AUD",
+  "zones": [
+    { "code": "SYD", "name": "Sydney / NSW", "from": 2000, "to": 2999 },
+    { "code": "MEL", "name": "Melbourne / VIC", "from": 3000, "to": 3999 },
+    { "code": "BNE", "name": "Brisbane / QLD", "from": 4000, "to": 4999 },
+    { "code": "ADL", "name": "Adelaide / SA", "from": 5000, "to": 5999 },
+    { "code": "PER", "name": "Perth / WA", "from": 6000, "to": 6999 }
+  ],
+  "lanes": {
+    "SYD-SYD": { "base": 85, "per_kg": 0.18 },
+    "MEL-MEL": { "base": 85, "per_kg": 0.18 },
+    "BNE-BNE": { "base": 85, "per_kg": 0.18 },
+    "SYD-MEL": { "base": 140, "per_kg": 0.32 },
+    "SYD-BNE": { "base": 150, "per_kg": 0.34 },
+    "MEL-ADL": { "base": 135, "per_kg": 0.30 },
+    "MEL-BNE": { "base": 190, "per_kg": 0.42 },
+    "SYD-ADL": { "base": 175, "per_kg": 0.40 },
+    "SYD-PER": { "base": 320, "per_kg": 0.85 },
+    "MEL-PER": { "base": 300, "per_kg": 0.80 },
+    "ADL-PER": { "base": 260, "per_kg": 0.70 }
+  },
+  "service_multiplier": { "standard": 1.0, "express": 1.35, "same_day": 1.9 },
+  "same_day_max_km_lane": ["SYD-SYD", "MEL-MEL", "BNE-BNE"],
+  "surcharges": { "tailgate": 65, "dangerous_goods": 120 },
+  "minimum_charge": 95,
+  "fuel_levy_percent": 18.5,
+  "max_weight_kg": 24000
+}

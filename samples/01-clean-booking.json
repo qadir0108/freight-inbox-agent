@@ -1,0 +1,5 @@
+{
+  "sender": "dispatch@harbourside-supplies.example",
+  "subject": "Booking request PO-55120",
+  "body": "Hi team,\n\nPlease book the following:\n\nPO: PO-55120\nShipper: Southern Cross Timber Pty Ltd\nPickup address: 12 Dock Road, Port Melbourne VIC 3207\nConsignee: Harbourside Building Supplies\nDelivery address: 88 Wharf St, Newcastle NSW 2300\nPickup date: 2026-11-24\nService: standard\nPallets: 6\nWeight: 2,400 kg\n\nThanks,\nMia"
+}

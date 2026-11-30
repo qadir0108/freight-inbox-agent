@@ -35,7 +35,15 @@ flowchart LR
 
 ### Python only
 ```bash
-python -m venv .venv && . .venv/bin/activate   # Windows: .venv\Scripts\activate
+python -m venv .venv && . .venv/bin/activate
+pip install -r requirements-dev.txt
+pytest -q
+uvicorn app.main:app --port 8000
+```
+On Windows PowerShell:
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1   # if blocked: Set-ExecutionPolicy -Scope Process Bypass
 pip install -r requirements-dev.txt
 pytest -q
 uvicorn app.main:app --port 8000
@@ -45,6 +53,7 @@ Then:
 curl -s -X POST "http://localhost:8000/process?today=2026-11-20" \
   -H "Content-Type: application/json" -d @samples/01-clean-booking.json
 ```
+PowerShell: `curl.exe -s -X POST "http://localhost:8000/process?today=2026-11-20" -H "Content-Type: application/json" -d "@samples/01-clean-booking.json"`
 API docs: http://localhost:8000/docs
 
 ### With n8n (Docker)

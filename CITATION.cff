@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this example, please cite it as below."
+title: "Freight Inbox Agent: freight booking emails to priced bookings with Claude, FastAPI and n8n"
+abstract: "A working example that turns freight booking emails into validated, priced bookings: an n8n workflow, a Python FastAPI service that has Claude read the email into a structured booking, rule-based validation, rate-card pricing, policy retrieval and a Slack accept-or-review decision, with fictional data."
+type: software
+license: MIT
+date-released: "2026-11-19"
+url: "https://kamranqadir.com/projects/freight-inbox-agent"
+repository-code: "https://github.com/qadir0108/freight-inbox-agent"
+keywords:
+  - freight
+  - logistics
+  - booking automation
+  - claude
+  - fastapi
+  - n8n
+  - transport management
+  - transynq
+authors:
+  - family-names: Qadir
+    given-names: Kamran
+    website: "https://kamranqadir.com"
